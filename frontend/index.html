@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Audio Transcriber</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Real-Time Audio Transcriber</h1>
+            <p class="subtitle">Circular Equalizer & Live Transcription</p>
+        </header>
+
+        <main>
+            <div class="visualizer-container">
+                <canvas id="equalizerCanvas"></canvas>
+                <div class="center-info">
+                    <div id="status" class="status">Ready</div>
+                    <div id="volume" class="volume">Volume: 0%</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">Start Recording</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>Stop Recording</button>
+                <button id="transcribeBtn" class="btn btn-success" disabled>Start Transcription</button>
+            </div>
+
+            <div class="transcription-container">
+                <h2>Live Transcription</h2>
+                <div id="transcription" class="transcription-text">
+                    <p class="placeholder">Transcription will appear here...</p>
+                </div>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

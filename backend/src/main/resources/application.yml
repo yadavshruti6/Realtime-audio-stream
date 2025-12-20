@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:YOUR_API_KEY_HERE}
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:streamGenerateContent
+
+websocket:
+  allowed-origins: http://localhost:3000,http://127.0.0.1:3000
+
+logging:
+  level:
+    com.example.transcriber: DEBUG
+    org.springframework.web: INFO
+
