@@ -67,12 +67,12 @@ cd backend
 
 ### Step 2: Configure Gemini API Key
 
-**Option A: Edit application.properties (Recommended for development)**
+**Option A: Set the GEMINI_API_KEY environment variable (Recommended for development)**
 
-1. Open `src/main/resources/application.properties`
-2. Replace `YOUR_API_KEY_HERE` with your actual Gemini API key:
-   ```properties
-   gemini.api.key=your-actual-api-key-here
+1. The backend reads the key from the `GEMINI_API_KEY` environment variable — see `backend/src/main/resources/application.yml`, which uses `${GEMINI_API_KEY:YOUR_API_KEY_HERE}`. Do not paste a real key into the config file:
+   ```bash
+   export GEMINI_API_KEY=your-actual-api-key-here   # Linux/macOS
+   setx GEMINI_API_KEY "your-actual-api-key-here"   # Windows (new terminal needed)
    ```
 
 **Option B: Use Environment Variable (Recommended for production)**
@@ -240,9 +240,10 @@ Error: Port 8080 is already in use
   # Linux/Mac
   lsof -ti:8080 | xargs kill
   ```
-- Or change port in `application.properties`:
-  ```properties
-  server.port=8081
+- Or change port in `application.yml`:
+  ```yaml
+  server:
+    port: 8081
   ```
 
 **Problem: Maven build fails**
@@ -259,7 +260,7 @@ Error: Port 8080 is already in use
 Error calling Gemini API: 401 Unauthorized
 ```
 **Solution:**
-- Verify API key is correct in `application.properties`
+- Verify the `GEMINI_API_KEY` environment variable is set correctly (the backend reads it via `${GEMINI_API_KEY}` in `backend/src/main/resources/application.yml`)
 - Check API key is active at https://ai.google.dev/
 - Ensure API key has proper permissions
 
@@ -470,4 +471,3 @@ If you encounter issues not covered in this guide:
 ---
 
 **Last Updated:** December 2024
-
