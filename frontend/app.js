@@ -144,7 +144,7 @@ class AudioTranscriber {
         const centerY = height / 2;
         const radius = Math.min(width, height) / 2 - 40;
         
-        ctx.clearRect(0, 0, width, height);
+        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         
         this.analyser.getByteFrequencyData(this.dataArray);
         
@@ -278,7 +278,17 @@ class AudioTranscriber {
         
         try {
             const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsUrl = `${wsProtocol}//localhost:8080/ws/transcribe`;
+            // WebSocket endpoint is configurable so the frontend works when the
+            // backend is not on localhost:8080 (e.g. a deployed backend).
+            // Priority: 1) `?ws=<full ws/wss URL>` query param
+            //          2) `window.TRANSCRIBER_WS_URL` global (set in index.html
+            //             or a config script before app.js loads)
+            //          3) default: same-protocol localhost:8080 (unchanged
+            //             local-dev behaviour).
+            const wsParam = new URLSearchParams(window.location.search).get('ws');
+            const wsUrl = wsParam
+                || window.TRANSCRIBER_WS_URL
+                || `${wsProtocol}//localhost:8080/ws/transcribe`;
             
             this.ws = new WebSocket(wsUrl);
             
