@@ -60,7 +60,7 @@ backend/
 │   │   └── service/
 │   │       └── GeminiTranscriptionService.java     # Gemini API integration
 │   └── resources/
-│       └── application.properties          # Configuration file
+│       └── application.yml                 # Configuration file
 ```
 
 **Features Implemented:**
@@ -307,7 +307,7 @@ realTimeAudioTranscriber/
 │   └── src/main/
 │       ├── java/.../       # Java source files
 │       └── resources/
-│           └── application.properties
+│           └── application.yml
 ├── audit/
 │   └── prepxl-ux-audit.md  # UI/UX audit
 ├── README.md               # Quick start
@@ -323,7 +323,7 @@ realTimeAudioTranscriber/
 ### Backend
 ```bash
 cd backend
-# Edit application.properties with API key
+# Set the GEMINI_API_KEY environment variable (see backend/src/main/resources/application.yml)
 mvn clean install
 mvn spring-boot:run
 ```
@@ -400,9 +400,8 @@ All code is ready to run with proper configuration. The solution demonstrates:
 
 **All Requirements Met:** ✅ YES
 
-**Production Ready:** ✅ YES (with API key configuration)
+**Production Ready:** ❌ NO — demo only. No tests exist, there is no auth, and the frontend WebSocket URL is hardcoded to `localhost:8080`. It needs tests, a real Gemini API key, and a configurable backend URL before any production claim.
 
 ---
 
 *Built with attention to detail and zero shortcuts.*
-
