@@ -48,3 +48,10 @@ Open `http://localhost:3000` in your browser.
 
 - [Frontend README](frontend/README.md)
 - [Backend README](backend/README.md)
+
+---
+## Author
+
+Built by **Shruti Yadav** — B.Tech ECE, IIIT Kota (Class of 2027). [GitHub](https://github.com/yadavshruti6) · [LinkedIn](https://www.linkedin.com/in/shruti-yadav-57108a2a3/)
+
+
